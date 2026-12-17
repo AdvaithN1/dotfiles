@@ -14,8 +14,8 @@ if [ -f '/Users/advan/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users
 # The next line enables shell command completion for gcloud.
 if [ -f '/Users/advan/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/advan/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 
-kinit -R advaithn@ANDREW.CMU.EDU &>/dev/null &|
-kinit advaithn@ANDREW.CMU.EDU
+# kinit -R advaithn@ANDREW.CMU.EDU &>/dev/null &|
+# kinit advaithn@ANDREW.CMU.EDU
 
 alias ...="cd ../.."
 alias ....="cd ../../.."
@@ -88,7 +88,17 @@ alias flashstm="makestm && arm-none-eabi-gdb --batch build/QuadsSTMFirmware.elf 
   -ex 'load' \
   -ex 'monitor reset run' \
   -ex 'quit'"
+alias flashstmbrick="makestm && arm-none-eabi-gdb --batch build/BrickSTM.elf \
+  -ex 'target extended-remote :3333' \
+  -ex 'load' \
+  -ex 'monitor reset run' \
+  -ex 'quit'"
 alias debugstm="arm-none-eabi-gdb build/QuadsSTMFirmware.elf \
   -ex 'target extended-remote :3333' \
   -ex 'monitor reset halt'"
 alias logstm="python3 scripts/rtt_terminal.py"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/advan/.local/bin:$PATH"
+. "$HOME/.cargo/env"
